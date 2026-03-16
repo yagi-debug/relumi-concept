@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReLUMI コンセプトシート</title>
+<style>
+  :root {
+    --primary: #2c2c2c;
+    --accent: #8b6f4e;
+    --bg: #faf9f7;
+    --card: #ffffff;
+    --border: #e8e4df;
+    --text: #333;
+    --text-light: #666;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    -webkit-text-size-adjust: 100%;
+  }
+  .header {
+    background: linear-gradient(135deg, #2c2c2c 0%, #4a3f35 100%);
+    color: #fff;
+    padding: 2rem 1.2rem;
+    text-align: center;
+  }
+  .header h1 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.3rem;
+  }
+  .header .brand {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .header .sub {
+    font-size: 0.8rem;
+    color: #c4b8a8;
+    margin-top: 0.5rem;
+  }
+  .container { max-width: 640px; margin: 0 auto; padding: 0 0.8rem 3rem; }
+
+  .section {
+    background: var(--card);
+    border-radius: 12px;
+    margin-top: 1rem;
+    padding: 1.2rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .section-num {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.15rem 0.6rem;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+  }
+  .section h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+  }
+  .section p, .section li {
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  blockquote {
+    background: linear-gradient(90deg, var(--accent) 3px, #f5f1ec 3px);
+    padding: 0.8rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.6rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.6rem 0;
+    font-size: 0.82rem;
+  }
+  th {
+    background: #f5f1ec;
+    color: var(--accent);
+    font-weight: 700;
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 2px solid var(--accent);
+  }
+  td {
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  .n1-box {
+    background: #f5f1ec;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.6rem 0;
+    font-size: 0.88rem;
+    line-height: 1.9;
+  }
+
+  .profile-box {
+    background: #f5f1ec;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.6rem 0;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    white-space: pre-line;
+  }
+
+  .story-box {
+    background: #f9f7f4;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem;
+    margin: 0.6rem 0;
+    font-size: 0.88rem;
+    line-height: 2;
+  }
+
+  .values-item {
+    margin-bottom: 0.8rem;
+    padding-left: 0;
+  }
+  .values-item strong {
+    color: var(--accent);
+  }
+
+  .edsb-label {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.3rem;
+  }
+  .edsb-group { margin-bottom: 0.8rem; }
+  .edsb-layer {
+    font-size: 0.85rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .edsb-layer:last-child { border-bottom: none; }
+  .edsb-layer span {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+
+  .alibi-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0.6rem 0;
+  }
+  .alibi-step {
+    background: #f5f1ec;
+    border-radius: 8px;
+    padding: 0.7rem 0.8rem;
+    position: relative;
+    margin-bottom: 0.3rem;
+  }
+  .alibi-step::after {
+    content: '▼';
+    display: block;
+    text-align: center;
+    color: var(--accent);
+    font-size: 0.7rem;
+    margin-top: 0.2rem;
+  }
+  .alibi-step:last-child::after { display: none; }
+  .alibi-step .label {
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .alibi-step .content {
+    font-size: 0.88rem;
+  }
+
+  .important-note {
+    background: #fff3e0;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 0.8rem;
+    margin: 0.6rem 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  ul.target-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0;
+  }
+  ul.target-list li {
+    padding: 0.2rem 0 0.2rem 1.2rem;
+    position: relative;
+    font-size: 0.88rem;
+  }
+  ul.target-list li::before {
+    content: '▸';
+    color: var(--accent);
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  .temp-note {
+    background: #e8f5e9;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    margin-top: 0.6rem;
+    font-size: 0.82rem;
+    color: #2e7d32;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #aaa;
+    font-size: 0.75rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>CONCEPT SHEET</h1>
+  <div class="brand">ReLUMI 天王寺院</div>
+  <div class="sub">美容整体サロン ブランディング戦略</div>
+</div>
+
+<div class="container">
+
+  <!-- 1. コンセプト -->
+  <div class="section">
+    <span class="section-num">01</span>
+    <h2>コンセプト</h2>
+    <blockquote>万年猫背から、姿勢美人に変わる美容整体</blockquote>
+  </div>
+
+  <!-- 2. キャッチコピー -->
+  <div class="section">
+    <span class="section-num">02</span>
+    <h2>キャッチコピー</h2>
+    <blockquote>＼姿勢が変われば、全部うまくいく。／</blockquote>
+    <table>
+      <tr><th>コピー</th><th>用途</th></tr>
+      <tr><td>＼姿勢が変われば、全部うまくいく。／</td><td>ブランド全体・世界観・プロフィール</td></tr>
+      <tr><td>「姿勢いいね」は、最高の褒め言葉。</td><td>ストーリーズ・日常投稿</td></tr>
+      <tr><td>「何かした？」って聞かれるほど綺麗な姿勢へ</td><td>広告フック・CTA周り</td></tr>
+    </table>
+  </div>
+
+  <!-- 3. ターゲット -->
+  <div class="section">
+    <span class="section-num">03</span>
+    <h2>ターゲット</h2>
+    <p style="font-weight:700; color:var(--accent); margin-bottom:0.3rem;">N1（たった一人の理想のお客様）</p>
+    <div class="n1-box">
+      35歳・大阪市内勤務・デスクワークの女性。猫背は気になっているし、肩こりもつらい。でも日常は普通に楽しんでいる。ただ、写真に写る自分の姿勢を見ると「もうちょっとなんとかしたいな」と思っている。もみほぐし・整骨院・ヨガ、いろいろ試したけどどれもピンとこなかった。心のどこかで「キレイになりたい」があるけど、自分ではそう言えない。通勤電車でInstagramをスクロールしている。
+    </div>
+    <p style="font-weight:700; margin-top:0.8rem; margin-bottom:0.3rem;">ターゲット範囲</p>
+    <ul class="target-list">
+      <li>30〜40代女性・デスクワーク中心</li>
+      <li>慢性的な肩こり・頭痛・猫背に悩んでいる</li>
+      <li>もみほぐし・整骨院・ヨガなどを試したが根本解決していない</li>
+      <li>心のどこかで「キレイになりたい」があるが、自分では認めにくい</li>
+      <li>天王寺エリアに通勤・居住圏がある</li>
+    </ul>
+    <div class="temp-note">
+      温度感：「深刻に悩みすぎているわけではない。日常は充実している。でも姿勢だけちょっと気になっている」
+    </div>
+  </div>
+
+  <!-- 4. ポジショニング -->
+  <div class="section">
+    <span class="section-num">04</span>
+    <h2>ポジショニング</h2>
+    <p style="font-weight:600; margin-bottom:0.5rem;">ReLUMIが取るポジション：<br>「根本改善 × 美容」の空白地帯</p>
+    <table>
+      <tr><th>ジャンル</th><th>ポジション</th><th>ReLUMIとの違い</th></tr>
+      <tr><td>もみほぐし</td><td>安い・気軽・その場しのぎ</td><td>根本改善ではない</td></tr>
+      <tr><td>整骨院</td><td>治療・保険適用・美容要素ゼロ</td><td>キレイにはなれない</td></tr>
+      <tr><td>エステ</td><td>美容特化・高単価</td><td>不調改善ではない</td></tr>
+      <tr><td>ヨガ・ピラティス</td><td>自分でやる・じわじわ変わる</td><td>即効性がない</td></tr>
+      <tr><td>一般的な美容整体</td><td>小顔矯正・骨盤矯正のイメージ</td><td>「美容なの？治療なの？」が曖昧</td></tr>
+    </table>
+    <p style="font-weight:700; margin-top:0.8rem; margin-bottom:0.3rem;">ReLUMIの武器</p>
+    <ul class="target-list">
+      <li>骨膜リリースという独自技術（他にない施術）</li>
+      <li>1回で変化が出る体験（施術後の写真で証明できる）</li>
+      <li>柔道整復師の国家資格を持つ院長（専門家の安心感）</li>
+      <li>不調改善と美容が同時に叶う（マイナス→ゼロ→プラス）</li>
+    </ul>
+  </div>
+
+  <!-- 5. プロフィール -->
+  <div class="section">
+    <span class="section-num">05</span>
+    <h2>Instagramプロフィール</h2>
+    <div class="profile-box">＼姿勢が変われば、全部うまくいく。／
+美容整体ReLUMI（リルミ）天王寺院
+📍天王寺駅徒歩3分｜上質なプライベート空間
+☑︎ 肩こり・頭痛がもう何年も続いている
+☑︎ 気づくといつも背中が丸まっている
+☑︎ 人生で一度でも「姿勢が悪い」と言われたことがある
+姿勢美人になれると話題の美容整体はこちら👇</div>
+  </div>
+
+  <!-- 6. アリバイ構造 -->
+  <div class="section">
+    <span class="section-num">06</span>
+    <h2>アリバイ構造（伝え方の設計）</h2>
+    <div class="important-note">
+      「あなたキレイになりたいんでしょ？」とは<br>絶対に言わない。
+    </div>
+    <p style="font-size:0.85rem; margin:0.6rem 0;">N1は「キレイになりたい」という本音に「体がつらい」というアリバイをつけて来店する。</p>
+    <div class="alibi-flow">
+      <div class="alibi-step">
+        <div class="label">入り口（表の理由）</div>
+        <div class="content">「猫背がつらい」「肩こりを根本から直したい」</div>
+      </div>
+      <div class="alibi-step">
+        <div class="label">体験</div>
+        <div class="content">骨膜リリースで体の深い層から根本改善</div>
+      </div>
+      <div class="alibi-step">
+        <div class="label">結果（裏の欲求が満たされる）</div>
+        <div class="content">施術後の写真で姿勢が変わっている→「あれ、キレイにもなってる」</div>
+      </div>
+      <div class="alibi-step">
+        <div class="label">口コミ</div>
+        <div class="content">「猫背で行ったのに、姿勢美人になったんだけど」</div>
+      </div>
+    </div>
+    <p style="font-size:0.85rem; color:var(--text-light);">「キレイ」は、お客様が自分で発見するもの。サロン側が届けるのは「つらさからの解放」。その結果として見た目も変わるという設計。</p>
+  </div>
+
+  <!-- 7. MVV -->
+  <div class="section">
+    <span class="section-num">07</span>
+    <h2>MVV</h2>
+    <p style="font-weight:700; color:var(--accent); font-size:0.8rem;">MISSION</p>
+    <blockquote>姿勢に自信を持てる人を、一人でも増やす。</blockquote>
+
+    <p style="font-weight:700; color:var(--accent); font-size:0.8rem; margin-top:0.8rem;">VISION</p>
+    <blockquote>姿勢が変われば、全部うまくいく。——そう信じられる社会をつくる。</blockquote>
+
+    <p style="font-weight:700; color:var(--accent); font-size:0.8rem; margin-top:0.8rem;">VALUES</p>
+    <div style="margin-top:0.5rem;">
+      <div class="values-item">
+        <strong>① 根本から変える</strong><br>
+        <span style="font-size:0.88rem;">その場しのぎではなく、体の深い層から姿勢を整える。だから戻らない、だから信頼される。</span>
+      </div>
+      <div class="values-item">
+        <strong>② キレイは結果でついてくる</strong><br>
+        <span style="font-size:0.88rem;">「キレイにします」とは言わない。不調を整えた先に、姿勢が変わり、見た目まで変わる。お客様自身が「あれ、変わってる」と気づく体験を設計する。</span>
+      </div>
+      <div class="values-item">
+        <strong>③ 一回で体感できる</strong><br>
+        <span style="font-size:0.88rem;">「通い続けないとわからない」ではなく、初回の施術後の写真で変化を実感できる。信じてもらうより、体感してもらう。</span>
+      </div>
+      <div class="values-item">
+        <strong>④ 姿勢を文化にする</strong><br>
+        <span style="font-size:0.88rem;">猫背は仕方ないものではない。姿勢は自分で選べるもの。ReLUMIは一つのサロンではなく、姿勢に向き合う文化をつくる存在を目指す。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. ブランドストーリー -->
+  <div class="section">
+    <span class="section-num">08</span>
+    <h2>ブランドストーリー</h2>
+    <div class="story-box">
+      日本人の7〜8割は猫背、またはその予備軍だと言われています。<br><br>
+      スマホを見る時間、パソコンに向かう時間、電車で座っている時間。現代の暮らしは、気づかないうちに背中を丸め、肩を内側に巻き込み、体をゆがませていきます。その結果、慢性的な肩こり、頭痛、腰痛、自律神経の乱れ。「なんとなく調子が悪い」が当たり前になり、写真に写った自分の姿勢を見て「こんなに丸まっていたんだ」と気づく。それでも、ほとんどの人が「仕方ない」と放置しています。<br><br>
+      私たちReLUMIは、この現状を変えたいと思いました。<br><br>
+      姿勢は、体の不調だけの問題ではありません。見た目の印象、自分への自信、毎日の気分。姿勢が変わるだけで、人はこんなにも変わる。その可能性を、もっと多くの人に届けたい。<br><br>
+      もみほぐしではその場しのぎで終わる。整骨院では見た目は変わらない。エステでは体の内側に届かない。だからReLUMIは、独自技術「骨膜リリース」で体の深い層から姿勢を根本改善する美容整体という選択肢をつくりました。不調が整い、姿勢が変わり、気づいたら周りから「何かした？」と聞かれるようになる。<br><br>
+      <strong>万年猫背から、姿勢美人へ。</strong><br><br>
+      姿勢に自信を持てる人を、一人でも増やしていく。それがReLUMIの使命です。<br><br>
+      <strong>姿勢が変われば、全部うまくいく。</strong>
+    </div>
+  </div>
+
+  <!-- 9. EDSB分析 -->
+  <div class="section">
+    <span class="section-num">09</span>
+    <h2>EDSB分析（N1の深掘り）</h2>
+
+    <div class="edsb-group">
+      <span class="edsb-label">Emotion — 感情の3層</span>
+      <div class="edsb-layer"><span>表層：</span>「肩こりつらい」「また今日も頭痛い」</div>
+      <div class="edsb-layer"><span>中層：</span>「もみほぐし行っても翌日には戻る。結局どこに行っても同じなんじゃないか」</div>
+      <div class="edsb-layer"><span>深層：</span>「写真に写る丸まった姿勢を見て、老けて見える。このままの体で歳を重ねていくのが怖い」</div>
+    </div>
+
+    <div class="edsb-group">
+      <span class="edsb-label">Driver — 行動動機の3層</span>
+      <div class="edsb-layer"><span>蓄積：</span>毎月もみほぐしに通うけど帰りの電車でもう重い。整骨院は治療で終わって見た目は変わらない。ヨガは続かない。</div>
+      <div class="edsb-layer"><span>臨界：</span>友人と撮った写真を見て「え、私こんなに猫背だったの？」とショックを受ける</div>
+      <div class="edsb-layer"><span>引き金：</span>通勤電車でInstagramを開いたとき、ビフォーアフターの姿勢変化を見て「これ、私も変われるの？」と思う</div>
+    </div>
+
+    <div class="edsb-group">
+      <span class="edsb-label">Scene — 接触シーン</span>
+      <div class="edsb-layer">平日朝、天王寺方面への通勤電車の中。イヤホンをして、なんとなくInstagramをスクロールしている。</div>
+    </div>
+
+    <div class="edsb-group">
+      <span class="edsb-label">Background — 背景</span>
+      <div class="edsb-layer">30〜40代・デスクワーク・大阪市内勤務</div>
+      <div class="edsb-layer">もみほぐし・整骨院・ヨガ、全部試した</div>
+      <div class="edsb-layer">「キレイになりたい」という気持ちは消えていないが、自分ではそう言えない</div>
+      <div class="edsb-layer">「また同じでしょ」という不信感が最大のハードル</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  ReLUMI CONCEPT SHEET — 最重要資料<br>
+  合同会社アルシェスタイル
+</div>
+
+</body>
+</html>
